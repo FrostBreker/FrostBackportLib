@@ -1,0 +1,42 @@
+plugins {
+    id 'java'
+    id 'maven-publish'
+    id 'com.gtnewhorizons.retrofuturagradle' version '1.4.9'
+}
+
+version = '1.0.0-1.7.10'
+group = 'fr.frostbreker.frostbackport'
+base.archivesName = 'frostbackport'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(8)
+    }
+}
+
+minecraft {
+    mcVersion = '1.7.10'
+    mcpMappingChannel = 'stable'
+    mcpMappingVersion = '12'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            artifactId = 'frostbackport-1.7.10-forge'
+            artifact(tasks.reobfJar) {
+                classifier = null
+            }
+            artifact(tasks.jar) {
+                classifier = 'dev'
+            }
+        }
+    }
+    repositories {
+        mavenLocal()
+    }
+}
