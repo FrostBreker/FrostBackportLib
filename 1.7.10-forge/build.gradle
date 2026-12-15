@@ -4,7 +4,7 @@ plugins {
     id 'com.gtnewhorizons.retrofuturagradle' version '1.4.9'
 }
 
-version = '1.0.0-1.7.10'
+version = '1.0.1-1.7.10'
 group = 'fr.frostbreker.frostbackport'
 base.archivesName = 'frostbackport'
 
@@ -18,6 +18,13 @@ minecraft {
     mcVersion = '1.7.10'
     mcpMappingChannel = 'stable'
     mcpMappingVersion = '12'
+}
+
+processResources {
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    from('../common-resources/logo.png') {
+        into ''
+    }
 }
 
 tasks.withType(JavaCompile).configureEach {

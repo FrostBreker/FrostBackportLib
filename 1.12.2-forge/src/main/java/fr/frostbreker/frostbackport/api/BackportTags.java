@@ -12,6 +12,7 @@ public final class BackportTags {
     public static final String AMETHYST_SHARDS = "gemAmethyst";
     public static final String TUFF = "stoneTuff";
     public static final String DEEPSLATE = "stoneDeepslate";
+    public static final String MOSS_BLOCK = "blockMoss";
     public static final String POTTERY_SHERDS = "potterySherd";
     public static final String ARMOR_TRIM_TEMPLATES = "trimTemplate";
     public static final String TRIAL_KEYS = "trialKey";

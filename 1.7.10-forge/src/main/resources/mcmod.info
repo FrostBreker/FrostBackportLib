@@ -3,7 +3,7 @@
     "modid": "frostbackport",
     "name": "FrostBackportLib",
     "description": "Shared library for the FrostBackport ecosystem of Minecraft backport mods (1.7.10).",
-    "version": "1.0.0-1.7.10",
+    "version": "1.0.1-1.7.10",
     "mcversion": "1.7.10",
     "authorList": ["FrostBreker"]
   }

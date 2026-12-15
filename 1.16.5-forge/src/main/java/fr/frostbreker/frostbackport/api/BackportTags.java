@@ -5,6 +5,7 @@ import net.minecraft.item.Item;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ITag;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagCollectionManager;
 import net.minecraft.util.ResourceLocation;
 
 public final class BackportTags {
@@ -41,8 +42,13 @@ public final class BackportTags {
     private BackportTags() {
     }
 
+    /**
+     * Reads the tag collection bound by the tag manager as soon as tags are loaded
+     * (the same source Forge's TagEmptyCondition uses). ItemTags.getAllTags() is only
+     * refreshed after the whole reload, so recipe conditions would see stale tags on first load.
+     */
     public static boolean hasItems(ResourceLocation tagId) {
-        ITag<Item> tag = ItemTags.getAllTags().getTag(tagId);
+        ITag<Item> tag = TagCollectionManager.getInstance().getItems().getTag(tagId);
         return tag != null && !tag.getValues().isEmpty();
     }
 

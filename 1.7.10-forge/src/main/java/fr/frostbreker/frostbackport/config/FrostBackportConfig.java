@@ -22,10 +22,15 @@ public final class FrostBackportConfig {
         forceFallbackRecipes = cfg.getBoolean("forceFallbackRecipes", "general", false,
                 "Force fallback recipes even when companion materials are present.");
         String[] disabled = cfg.getStringList("disabledFeatures", "general", new String[0],
-                "Feature IDs to disable (e.g. netherite:respawn_anchor).");
+                "Feature IDs to disable (e.g. netherite:respawn_anchor). A disabled feature loses its gated recipes, "
+                        + "the natural spawns of its mobs, and any world generation the mod gates. Unknown IDs are logged at startup.");
         DISABLED_FEATURES.clear();
         Collections.addAll(DISABLED_FEATURES, disabled);
         if (cfg.hasChanged()) cfg.save();
+    }
+
+    public static Set<String> getDisabledFeatures() {
+        return Collections.unmodifiableSet(DISABLED_FEATURES);
     }
 
     public static boolean isFeatureDisabled(String featureId) {

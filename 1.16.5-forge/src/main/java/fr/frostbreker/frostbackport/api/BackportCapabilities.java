@@ -1,18 +1,20 @@
 package fr.frostbreker.frostbackport.api;
 
 import fr.frostbreker.frostbackport.config.FrostBackportConfig;
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.ModList;
 
+import java.util.Collections;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BooleanSupplier;
 
 public final class BackportCapabilities {
 
     public enum BackportMod {
-        ONE_SEVENTEEN("oneseventeen"),
-        ONE_EIGHTEEN("oneeighteen"),
-        ONE_NINETEEN("onenineteen"),
+        CAVES_AND_CLIFFS("cavesandcliffs"),
+        NETHER_UPDATE("netherite"),
         ONE_TWENTY("onetwenty"),
         ONE_TWENTY_ONE("onetwentyone");
 
@@ -32,6 +34,7 @@ public final class BackportCapabilities {
     }
 
     private static final Map<String, BooleanSupplier> FEATURES = new ConcurrentHashMap<>();
+    private static final Map<ResourceLocation, String> ENTITY_FEATURES = new ConcurrentHashMap<>();
 
     private BackportCapabilities() {
     }
@@ -62,5 +65,26 @@ public final class BackportCapabilities {
 
     public static boolean isModLoaded(String modId) {
         return ModList.get().isLoaded(modId);
+    }
+
+    public static Set<String> getRegisteredFeatures() {
+        return Collections.unmodifiableSet(FEATURES.keySet());
+    }
+
+    /**
+     * Binds an entity type to a feature. While the feature is disabled, FrostBackportLib denies
+     * the natural, chunk-generation, structure and spawner spawns of that entity.
+     * Spawn eggs, commands, breeding and conversions still work.
+     */
+    public static void bindEntity(String featureId, ResourceLocation entityTypeId) {
+        ENTITY_FEATURES.put(entityTypeId, featureId);
+    }
+
+    /**
+     * Returns false when the entity type is bound to a disabled feature.
+     */
+    public static boolean isEntityEnabled(ResourceLocation entityTypeId) {
+        String featureId = entityTypeId == null ? null : ENTITY_FEATURES.get(entityTypeId);
+        return featureId == null || isFeatureEnabled(featureId);
     }
 }

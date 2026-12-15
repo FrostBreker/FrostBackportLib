@@ -16,12 +16,12 @@
 
 | Minecraft | Latest Version | Loader | Java | Status |
 | :--- | :---: | :--- | :---: | :---: |
-| **1.20.1** | `1.0.0` | Forge 47.x (rec. `47.3.0`) | 17 | ✅ Supported |
-| **1.19.2** | `1.0.0` | Forge 43.x (rec. `43.5.0`) | 17 | ✅ Supported |
-| **1.18.2** | `1.0.0` | Forge 40.x (rec. `40.2.0`) | 17 | ✅ Supported |
-| **1.16.5** | `1.0.0` | Forge 36.x (rec. `36.2.39`) | 8 | ✅ Supported |
-| **1.12.2** | `1.0.0` | Forge 14.23.5 (rec. `2860`) | 8 | ✅ Supported |
-| **1.7.10** | `1.0.0` | Forge 10.13.4 (rec. `1614`) | 8 | ✅ Supported |
+| **1.20.1** | `1.0.1` | Forge 47.x (rec. `47.3.0`) | 17 | ✅ Supported |
+| **1.19.2** | `1.0.1` | Forge 43.x (rec. `43.5.0`) | 17 | ✅ Supported |
+| **1.18.2** | `1.0.1` | Forge 40.x (rec. `40.2.0`) | 17 | ✅ Supported |
+| **1.16.5** | `1.0.1` | Forge 36.x (rec. `36.2.39`) | 8 | ✅ Supported |
+| **1.12.2** | `1.0.1` | Forge 14.23.5 (rec. `2860`) | 8 | ✅ Supported |
+| **1.7.10** | `1.0.1` | Forge 10.13.4 (rec. `1614`) | 8 | ✅ Supported |
 
 ---
 
@@ -41,6 +41,7 @@
 | **FrostBackportLib** *(this repo)* | Shared APIs, tags & config | [FrostBreker/FrostBackportLib](https://github.com/FrostBreker/FrostBackportLib) |
 | **OneTwentyOneBackport** | Minecraft 1.21 *Tricky Trials* | [FrostBreker/OneTwentyOneBackport](https://github.com/FrostBreker/OneTwentyOneBackport) |
 | **OneTwentyBackport** | Minecraft 1.20 *Trails & Tales* | [FrostBreker/OneTwentyBackport](https://github.com/FrostBreker/OneTwentyBackport) |
+| **CavesAndCliffsBackport** | Minecraft 1.17 & 1.18 *Caves & Cliffs* | [FrostBreker/CavesAndCliffsBackport](https://github.com/FrostBreker/CavesAndCliffsBackport) |
 | **NetherUpdate** | Minecraft 1.16 *Nether Update* | [FrostBreker/NetherUpdate-Backport-Mod](https://github.com/FrostBreker/NetherUpdate-Backport-Mod) |
 
 ---

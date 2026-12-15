@@ -8,6 +8,8 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 
 /**
  * Safe namespaced WoodType & BlockSetType registration helper.
@@ -24,11 +26,29 @@ public final class WoodTypeApi {
     private WoodTypeApi() {
     }
 
+    /**
+     * Registers a wood with the default (oak-like) sounds.
+     */
     public static WoodEntry registerWood(String modId, String woodName) {
+        return registerWood(modId, woodName, BlockSetType::new, WoodType::new);
+    }
+
+    /**
+     * Registers a wood with custom sounds, for woods that do not sound like oak
+     * (cherry and bamboo, for example). The factories receive the namespaced name
+     * "<modid>:<wood>" and must use it as the type name.
+     *
+     * Example: {@code registerWood(MODID, "cherry",
+     *     name -> new BlockSetType(name, true, SoundType.CHERRY_WOOD, ...),
+     *     (name, set) -> new WoodType(name, set, SoundType.CHERRY_WOOD, SoundType.CHERRY_WOOD_HANGING_SIGN, ...))}
+     */
+    public static WoodEntry registerWood(String modId, String woodName,
+                                         Function<String, BlockSetType> blockSetTypeFactory,
+                                         BiFunction<String, BlockSetType, WoodType> woodTypeFactory) {
         ResourceLocation id = new ResourceLocation(modId, woodName);
         return WOODS.computeIfAbsent(id, key -> {
-            BlockSetType setType = BlockSetType.register(new BlockSetType(key.toString()));
-            WoodType woodType = WoodType.register(new WoodType(key.toString(), setType));
+            BlockSetType setType = BlockSetType.register(blockSetTypeFactory.apply(key.toString()));
+            WoodType woodType = WoodType.register(woodTypeFactory.apply(key.toString(), setType));
             return new WoodEntry(key, setType, woodType);
         });
     }

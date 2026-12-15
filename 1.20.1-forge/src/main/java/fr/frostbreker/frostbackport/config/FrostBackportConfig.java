@@ -32,7 +32,7 @@ public final class FrostBackportConfig {
                 .define("hideUnavailableItemsInCreative", true);
 
         DISABLED_FEATURES = builder
-                .comment("List of feature IDs to disable (e.g. 'onetwentyone:crafter'). Recipes and loots gated by these features will be disabled without removing registry entries.")
+                .comment("List of feature IDs to disable (e.g. 'onetwentyone:crafter'). A disabled feature loses its gated recipes and the natural/structure/spawner spawns of its mobs; mods may also skip its structures, loot and Creative tab entries. Registry entries are kept for world safety. Unknown IDs are logged at startup.")
                 .defineListAllowEmpty("disabledFeatures", Collections.emptyList(), o -> o instanceof String);
 
         builder.pop();
